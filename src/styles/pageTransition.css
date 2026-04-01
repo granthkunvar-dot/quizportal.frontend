@@ -1,0 +1,44 @@
+.page-transition-wrapper {
+    opacity: 0;
+    transform: translate3d(40px, 0, 0);
+    transition: opacity 250ms ease-out, transform 250ms ease-out;
+    will-change: transform, opacity;
+}
+
+.page-transition-wrapper.entered {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+}
+
+/* Optional subtle background dim effect trick */
+.page-transition-wrapper::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: var(--bg-primary);
+    opacity: 0.02;
+    pointer-events: none;
+    z-index: -1;
+    transition: opacity 250ms ease-out;
+}
+
+.page-transition-wrapper.entered::before {
+    opacity: 0;
+}
+
+@media (max-width: 768px) {
+    .page-transition-wrapper {
+        transform: translate3d(24px, 0, 0);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .page-transition-wrapper {
+        transform: none;
+        transition: opacity 150ms ease;
+    }
+
+    .page-transition-wrapper.entered {
+        transform: none;
+    }
+}

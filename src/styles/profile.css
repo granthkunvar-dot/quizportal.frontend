@@ -1,0 +1,177 @@
+/* Profile Arena Custom Styles */
+
+/* Hover Lift for Stat Tiles */
+.hover-lift {
+    transition: transform 200ms ease, box-shadow 200ms ease, border-color 200ms ease;
+    border: 1px solid var(--border-color);
+}
+
+.hover-lift:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--panel-shadow);
+    border-color: var(--accent);
+}
+
+/* Base Aura Title */
+.aura-value {
+    font-size: 84px;
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: -3px;
+    color: var(--text-primary);
+    transition: text-shadow 300ms ease, color 300ms ease;
+}
+
+/* Base Progress Bar */
+.progress-bar-container {
+    height: 6px;
+    background: var(--border-color);
+    border-radius: 6px;
+    overflow: hidden;
+    position: relative;
+    margin-top: var(--space-4);
+}
+
+.progress-bar-fill {
+    height: 100%;
+    background: var(--accent);
+    border-radius: 6px;
+    transition: width 1s cubic-bezier(0.1, 0, 0.1, 1);
+    position: relative;
+}
+
+/* Dark Mode Arena Effects */
+[data-theme="dark"] .arena-power-panel {
+    position: relative;
+    background: linear-gradient(180deg, rgba(30, 41, 59, 0.8) 0%, rgba(15, 23, 42, 0.9) 100%);
+    border: 1px solid rgba(129, 140, 248, 0.2);
+    box-shadow: 0 0 40px rgba(99, 102, 241, 0.1), inset 0 0 20px rgba(99, 102, 241, 0.05);
+    overflow: hidden;
+}
+
+/* Radial Spotlight */
+[data-theme="dark"] .arena-power-panel::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(99, 102, 241, 0.15) 0%, transparent 60%);
+    pointer-events: none;
+    z-index: 0;
+}
+
+[data-theme="dark"] .aura-value {
+    color: #FFFFFF;
+    text-shadow: 0 0 20px rgba(129, 140, 248, 0.6), 0 0 40px rgba(129, 140, 248, 0.2);
+}
+
+[data-theme="dark"] .progress-bar-container {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+[data-theme="dark"] .progress-bar-fill {
+    background: linear-gradient(90deg, #6366F1, #A5B4FC);
+    box-shadow: 0 0 10px rgba(165, 180, 252, 0.8);
+}
+
+/* Electric Sweep Animation */
+.shimmer-effect {
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+    animation: sweep 2.5s infinite;
+}
+
+@keyframes sweep {
+    0% {
+        left: -100%;
+    }
+
+    100% {
+        left: 200%;
+    }
+}
+
+/* Badges */
+.badge-medal {
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.2s ease;
+}
+
+[data-theme="dark"] .badge-medal {
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Specific Badge Colors */
+.badge-gold {
+    background: linear-gradient(135deg, #FFDF00, #D4AF37);
+    color: #000;
+}
+
+.badge-silver {
+    background: linear-gradient(135deg, #E0E0E0, #9E9E9E);
+    color: #000;
+}
+
+.badge-bronze {
+    background: linear-gradient(135deg, #CD7F32, #8C5A19);
+    color: #FFF;
+}
+
+.badge-red {
+    background: linear-gradient(135deg, #FF6B6B, #C92A2A);
+    color: #FFF;
+}
+
+.badge-blue {
+    background: linear-gradient(135deg, #4DABF7, #1864AB);
+    color: #FFF;
+}
+
+[data-theme="dark"] .badge-gold {
+    background: linear-gradient(135deg, #5c4e03, #cca614);
+    color: #FFF;
+    border-color: #fce877;
+}
+
+[data-theme="dark"] .badge-silver {
+    background: linear-gradient(135deg, #3d4044, #8b929a);
+    color: #FFF;
+    border-color: #dbe2ea;
+}
+
+[data-theme="dark"] .badge-pulse:hover {
+    animation: softPulse 1.5s infinite;
+}
+
+@keyframes softPulse {
+    0% {
+        transform: scale(1);
+        box-shadow: 0 0 10px rgba(255, 255, 255, 0.2);
+    }
+
+    50% {
+        transform: scale(1.02);
+        box-shadow: 0 0 20px rgba(255, 255, 255, 0.4);
+    }
+
+    100% {
+        transform: scale(1);
+        box-shadow: 0 0 10px rgba(255, 255, 255, 0.2);
+    }
+}

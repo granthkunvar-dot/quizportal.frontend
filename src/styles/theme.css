@@ -1,0 +1,82 @@
+:root {
+    /* Global Dark Theme (Premium) */
+    --bg-primary: #020617; /* slate-950 */
+    --card-bg: #0F172A; /* slate-900 */
+    --card-secondary: #0F172A; /* slate-900 */
+    --text-title: #F8FAFC;
+    --text-primary: #CBD5E1;
+    --text-muted: #94A3B8;
+    --border-color: #1E293B; /* slate-800 */
+
+    --accent: #7C3AED; /* violet-600 */
+    --accent-hover: #6D28D9; /* violet-700 */
+    --accent-light: #8B5CF6; /* violet-500 */
+
+    --success: #10B981;
+    --danger: #EF4444;
+    --warning: #F59E0B;
+
+    --panel-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.05);
+
+    /* Layout Variables */
+    --space-1: 0.25rem;
+    --space-2: 0.5rem;
+    --space-3: 1rem;
+    --space-4: 1.5rem;
+    --space-5: 2rem;
+    --space-6: 3rem;
+}
+
+[data-theme="dark"] {
+    /* Dark Mode (Premium Deep Slate) */
+    --bg-primary: #020617; /* slate-950 */
+    --card-bg: #0F172A; /* slate-900 */
+    --card-secondary: #1E293B; /* slate-800 */
+
+    --text-title: #F8FAFC;
+    --text-primary: #CBD5E1;
+    --text-muted: #94A3B8;
+    --border-color: #1E293B; /* slate-800 */
+
+    --accent: #7C3AED; /* violet-600 */
+    --accent-hover: #8B5CF6; /* violet-500 */
+    --accent-light: #6D28D9; /* violet-700 */
+
+    --panel-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.05);
+}
+
+/* Premium Card Global Highlight */
+[data-theme="dark"] .premium-card, .premium-card {
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    background: linear-gradient(180deg, var(--card-bg) 0%, rgba(2, 6, 23, 0.4) 100%);
+}
+
+/* Vibrant Button gradient */
+[data-theme="dark"] .premium-btn, .premium-btn {
+    background: linear-gradient(135deg, #7c3aed, #4f46e5);
+    border: 1px solid rgba(124, 58, 237, 0.3);
+    color: #ffffff;
+}
+
+[data-theme="dark"] .premium-btn:hover:not(:disabled), .premium-btn:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 20px rgba(124, 58, 237, 0.4);
+    border-color: rgba(124, 58, 237, 0.6);
+}
+
+/* Base Body Styles for Smooth Theme Transitions */
+html,
+body {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    transition: background-color 200ms ease, color 200ms ease;
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+}
+
+/* Ensure all major transitionable elements follow the root body transition if not separately specified */
+.premium-card,
+.page-shell {
+    transition: background-color 200ms ease, border-color 200ms ease, box-shadow 200ms ease, color 200ms ease;
+}

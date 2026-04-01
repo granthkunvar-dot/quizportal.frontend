@@ -1,0 +1,220 @@
+/* ===== NAVBAR CONTAINER ===== */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 999;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 32px;
+  background: var(--card-bg);
+  /* Use theme card bg instead of forced dark */
+  box-shadow: var(--shadow-sm);
+  border-bottom: 1px solid var(--border-color);
+  transition: all 0.3s ease;
+}
+
+/* ===== BRAND GROUP (Logo + Mobile Button) ===== */
+.nav-brand-group {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.nav-logo {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text-title);
+  letter-spacing: 0.5px;
+  cursor: pointer;
+}
+
+.nav-mobile-actions {
+  display: none;
+  /* Hidden on desktop */
+}
+
+.mobile-menu-btn {
+  background: transparent;
+  border: none;
+  color: var(--text-primary);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+  border-radius: var(--radius-sm);
+  transition: background-color 0.2s;
+}
+
+.mobile-menu-btn:hover {
+  background-color: var(--border-color);
+}
+
+/* ===== LINKS (Desktop Default) ===== */
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  width: auto;
+}
+
+.nav-search-wrapper {
+  display: flex;
+  align-items: center;
+}
+
+.nav-links a {
+  text-decoration: none;
+  font-weight: 500;
+  color: var(--text-muted);
+  transition: color 0.25s, transform 0.2s;
+  position: relative;
+}
+
+/* underline animation */
+.nav-links a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 0%;
+  height: 2px;
+  background: var(--accent);
+  transition: width 0.25s;
+}
+
+.nav-links a:hover {
+  color: var(--text-title);
+}
+
+.nav-links a:hover::after {
+  width: 100%;
+}
+
+/* ===== BUTTONS ===== */
+.nav-btn {
+  padding: 8px 16px;
+  border-radius: var(--radius-md);
+  font-weight: 600;
+  background: var(--accent);
+  color: white !important;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.nav-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+  background: var(--accent-hover);
+}
+
+.nav-btn.logout {
+  background: var(--danger);
+}
+
+.nav-btn.logout:hover {
+  background: #dc2626;
+  box-shadow: 0 4px 12px rgba(239, 68, 68, 0.3);
+}
+
+.nav-auth-group,
+.nav-user-group {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.nav-username {
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--text-primary);
+}
+
+.theme-toggle {
+  background: transparent;
+  border: 1px solid var(--border-color);
+  cursor: pointer;
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  color: var(--text-primary);
+  transition: all 0.3s ease;
+}
+
+.theme-toggle:hover {
+  background: var(--border-color);
+  transform: rotate(15deg);
+}
+
+/* ===== MOBILE RESPONSIVENESS ===== */
+@media (max-width: 768px) {
+  .navbar {
+    flex-direction: column;
+    padding: 12px 20px;
+    align-items: flex-start;
+  }
+
+  .nav-brand-group {
+    display: flex;
+    /* keep it flex row */
+  }
+
+  .nav-mobile-actions {
+    display: block;
+    /* Show hamburger */
+  }
+
+  .nav-links {
+    display: none;
+    /* Hide links by default */
+    flex-direction: column;
+    align-items: flex-start;
+    width: 100%;
+    margin-top: 16px;
+    gap: 16px;
+    opacity: 0;
+    transform: translateY(-10px);
+    transition: all 0.3s ease-in-out;
+  }
+
+  .nav-links.active {
+    display: flex;
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .nav-search-wrapper {
+    width: 100%;
+  }
+
+  .nav-search-wrapper .search-container {
+    margin: 0;
+    width: 100%;
+  }
+
+  .nav-search-wrapper .search-input {
+    width: 100%;
+    /* Full width search on mobile */
+  }
+
+  .nav-auth-group,
+  .nav-user-group {
+    width: 100%;
+    justify-content: space-between;
+    padding-top: 12px;
+    border-top: 1px solid var(--border-color);
+  }
+
+  .theme-toggle {
+    align-self: flex-start;
+    margin-top: 8px;
+  }
+}
